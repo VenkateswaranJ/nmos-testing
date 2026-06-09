@@ -424,8 +424,13 @@ class IS0401Test(GenericTest):
                     found_resource = resource[1]["payload"]["data"]
         else:
             # Look up data from a configured Query API
+            # Use QUERY_API_PROTOCOL for Query API if specified, otherwise use the protocol from ENABLE_HTTPS
+            if CONFIG.QUERY_API_PROTOCOL is not None:
+                registry_protocol = "https" if CONFIG.QUERY_API_PROTOCOL.lower() == "https" else "http"
+            else:
+                registry_protocol = self.protocol
             url = "{}://{}:{}/x-nmos/query/{}/{}s/{}".format(
-                self.protocol,
+                registry_protocol,
                 CONFIG.QUERY_API_HOST,
                 str(CONFIG.QUERY_API_PORT),
                 self.apis[NODE_API_KEY]["version"],

@@ -14,14 +14,10 @@
 
 from . import Config as CONFIG
 
-# Copy this file to "UserConfig.py" to change configuration values.
-
-# Example of setting ENABLE_HTTPS, any value from Config.py can be overridden using the same pattern.
-CONFIG.ENABLE_HTTPS = False
-
-# Example of overriding specific values in SDP_PREFERENCES.
-CONFIG.SDP_PREFERENCES = {
-    **CONFIG.SDP_PREFERENCES,
-    "channels": 4,
-    "exactframerate": "30000/1001"
-}
+CONFIG.HTTP_TIMEOUT = 5
+CONFIG.ENABLE_HTTPS = True
+CONFIG.CERT_TRUST_ROOT_CA = False
+CONFIG.ENABLE_DNS_SD = False
+CONFIG.QUERY_API_HOST = "192.168.0.178"
+CONFIG.QUERY_API_PORT = 9000
+CONFIG.QUERY_API_PROTOCOL = "http"

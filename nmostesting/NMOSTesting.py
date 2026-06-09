@@ -705,6 +705,8 @@ def run_tests(test, endpoints, test_selection=["all"]):
                 protocol = "https" if CONFIG.ENABLE_HTTPS else "http"
             spec_key = spec["spec_key"]
             api_key = spec["api_key"]
+            if api_key == "query" and CONFIG.QUERY_API_PROTOCOL is not None:
+                protocol = "https" if CONFIG.QUERY_API_PROTOCOL.lower() == "https" else "http"
             if endpoints[index]["host"] == "" or endpoints[index]["port"] == "":
                 raise NMOSInitException("All IP/Hostname and Port fields must be completed")
             if endpoints[index]["host"] is not None and endpoints[index]["port"] is not None:

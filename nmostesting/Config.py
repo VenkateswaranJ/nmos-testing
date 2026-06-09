@@ -71,6 +71,7 @@ MS05_INTERACTIVE_TESTING = False
 # Set a Query API hostname/IP and port for use when operating without DNS-SD
 QUERY_API_HOST = "127.0.0.1"
 QUERY_API_PORT = 80
+QUERY_API_PROTOCOL = None  # None means use the same as ENABLE_HTTPS
 
 # Set a port for the Testing Façade for use with the Controller Testing suites
 TESTING_FACADE_PORT = 5001
